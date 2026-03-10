@@ -56,15 +56,13 @@ func resourceKeycloakOpenidClientAuthorizationPermission() *schema.Resource {
 				Optional: true,
 			},
 			"resources": {
-				Type:          schema.TypeSet,
-				Elem:          &schema.Schema{Type: schema.TypeString},
-				Optional:      true,
-				ConflictsWith: []string{"resource_type"},
+				Type:     schema.TypeSet,
+				Elem:     &schema.Schema{Type: schema.TypeString},
+				Optional: true,
 			},
 			"resource_type": {
-				Type:          schema.TypeString,
-				Optional:      true,
-				ConflictsWith: []string{"resources"},
+				Type:     schema.TypeString,
+				Required: true,
 			},
 			"scopes": {
 				Type:     schema.TypeSet,
